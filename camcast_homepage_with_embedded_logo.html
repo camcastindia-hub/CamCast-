@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CamCast — Interactive Homepage Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small helper to make the demo look nicer in browsers without customizing tailwind config */
+    body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+  <div id="root"></div>
+
+  <!-- React + ReactDOM + Babel (for JSX in-browser) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- App (JSX) -->
+  <script type="text/babel">
+  const { useState, useMemo } = React;
+
+  function CamCastHomepage(){
+    return (
+      <div className="min-h-screen bg-white text-slate-900">
+        <SiteNav />
+        <Hero />
+        <Features />
+        <Pricing />
+        <Calculator />
+        <Testimonials />
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    )
+  }
+
+  function SiteNav(){
+    const [open, setOpen] = useState(false);
+    return (
+      <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:py-4">
+          <div className="flex items-center gap-3">
+            <img src="data:image/jpeg;base64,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" alt="CamCast Logo" className="h-14 w-auto rounded-xl" />
+            <div className="leading-tight">
+              <div className="text-xl font-semibold">CamCast</div>
+              <div className="text-xs text-slate-500">Cloud CCTV & Security</div>
+            </div>
+          </div>
+          <nav className="hidden gap-6 md:flex">
+            <a href="#home" className="text-sm text-slate-600 hover:text-slate-900">Home</a>
+            <a href="#services" className="text-sm text-slate-600 hover:text-slate-900">Services</a>
+            <a href="#plans" className="text-sm text-slate-600 hover:text-slate-900">Plans</a>
+            <a href="#calculator" className="text-sm text-slate-600 hover:text-slate-900">Calculator</a>
+            <a href="#contact" className="text-sm text-slate-600 hover:text-slate-900">Contact</a>
+            
+          </nav>
+          <button onClick={() => setOpen(!open)} className="md:hidden rounded-xl border border-slate-300 p-2" aria-label="Toggle navigation">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><path d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
+          </button>
+        </div>
+        {open && (
+          <div className="md:hidden border-t border-slate-200">
+            <div className="mx-auto max-w-7xl px-4 py-3 grid gap-2">
+              {[
+                { href: "#home", label: "Home" },
+                { href: "#services", label: "Services" },
+                { href: "#plans", label: "Plans" },
+                { href: "#calculator", label: "Calculator" },
+                { href: "#contact", label: "Contact" },
+              ].map((l) => (
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 hover:bg-slate-100">{l.label}</a>
+              ))}
+              
+            </div>
+          </div>
+        )}
+      </header>
+    )
+  }
+
+  function Hero(){
+    return (
+      <section id="home" className="relative isolate overflow-hidden bg-slate-950">
+        <img
+          src="https://images.unsplash.com/photo-1595315924368-6f64c3f3a0b8?q=80&w=1600&auto=format&fit=crop"
+          alt="CCTV camera background"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-900/60 via-slate-900/60 to-slate-950/95" />
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:py-24 lg:grid-cols-2 lg:items-center lg:py-28">
+          <div>
+            <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              Secure Your World with <span className="text-sky-300">Cloud CCTV</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-slate-300">
+              DVR‑less recording, affordable cloud storage, and anytime access across web & mobile. Scale from home to enterprise in minutes.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#quote" className="rounded-2xl bg-sky-400 px-5 py-3 text-slate-950 font-semibold hover:bg-sky-300">Get a Quote</a>
+              <a href="#calculator" className="rounded-2xl border border-slate-500 px-5 py-3 text-white hover:bg-white/10">Try Storage Calculator</a>
+            </div>
+            <div className="mt-6 flex items-center gap-6 text-slate-300/90">
+              <Badge text="No DVR Needed" />
+              <Badge text="AES-256 Encrypted" />
+              <Badge text="24/7 Support" />
+            </div>
+          </div>
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur">
+            <div className="rounded-2xl border border-white/10 bg-black p-3">
+              <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/20">
+                <img src="https://images.unsplash.com/photo-1580591895170-263230269fb6?q=80&w=1600&auto=format&fit=crop" alt="Monitoring dashboard mock" className="h-full w-full object-cover"/>
+              </div>
+              <div className="mt-3 text-center text-sm text-slate-300/90">Live monitoring demo (watermarked)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  function Badge({ text }){
+    return (
+      <span className="inline-flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-800/50 px-3 py-1 text-xs">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5"><path d="M9 12.75 11.25 15 15 9.75"/><path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm0 1.5a8.25 8.25 0 100 16.5 8.25 8.25 0 000-16.5Z" clipRule="evenodd"/></svg>
+        {text}
+      </span>
+    )
+  }
+
+  function Features(){
+    const items = [
+      { title: "Cloud Storage", desc: "Secure, scalable video retention with instant retrieval.", icon: (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7"><path d="M9 18H7a4 4 0 1 1 .9-7.9 5 5 0 0 1 9.9 1.4h.7A3.5 3.5 0 1 1 18 18h-2"/></svg>) },
+      { title: "Remote Monitoring", desc: "Watch anywhere via web & mobile apps.", icon: (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7"><path d="M2.25 6.75A2.25 2.25 0 0 1 4.5 4.5h15a2.25 2.25 0 0 1 2.25 2.25v7.5A2.25 2.25 0 0 1 19.5 16.5H15l2.25 3H6.75l2.25-3H4.5a2.25 2.25 0 0 1-2.25-2.25z"/></svg>) },
+      { title: "Affordable Plans", desc: "Pay per TB with transparent pricing.", icon: (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7"><path d="M12 3v18M7 8h10M7 12h10M7 16h10"/></svg>) },
+      { title: "DVR‑less Setup", desc: "Save hardware cost & avoid failures.", icon: (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7"><path d="M4.5 6.75h15v10.5h-15zM9 17.25v3h6v-3"/></svg>) },
+    ];
+    return (
+      <section id="services" className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">Why Choose CamCast?</h2>
+            <p className="mt-3 text-slate-600">Modern cloud surveillance designed for homes, shops, offices and enterprises.</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {items.map((f) => (
+              <div key={f.title} className="rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-white">{f.icon}</div>
+                <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
+                <p className="mt-1 text-sm text-slate-600">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  function Pricing(){
+    const tiers = [
+      { name: "Basic", price: 499, period: "/mo", features: ["Up to 2 cameras", "30 days storage", "Email support"], cta: "Subscribe" },
+      { name: "Pro", price: 1999, period: "/mo", features: ["Up to 8 cameras", "90 days storage", "Priority support"], popular: true, cta: "Subscribe" },
+      { name: "Enterprise", price: 0, custom: true, features: ["Unlimited cameras", "Custom retention", "Dedicated manager"], cta: "Request Quote" },
+    ];
+    return (
+      <section id="plans" className="bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">Simple, Transparent Plans</h2>
+            <p className="mt-3 text-slate-600">Monthly or yearly billing. Scale up as your needs grow.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {tiers.map((t) => (
+              <div key={t.name} className={"relative rounded-2xl border " + (t.popular ? "border-slate-900" : "border-slate-200") + " bg-white p-6 shadow-sm"}>
+                {t.popular && (
+                  <div className="absolute -top-3 right-4 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">Popular</div>
+                )}
+                <h3 className="text-xl font-semibold">{t.name}</h3>
+                <div className="mt-4 flex items-end gap-1">
+                  {t.custom ? (
+                    <span className="text-3xl font-semibold">Custom</span>
+                  ) : (
+                    <>
+                      <span className="text-3xl font-semibold">₹{t.price}</span>
+                      <span className="text-slate-500">{t.period}</span>
+                    </>
+                  )}
+                </div>
+                <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                  {t.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <CheckIcon/>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <button className={"w-full rounded-xl " + (t.popular ? "bg-slate-900 text-white" : "bg-slate-100") + " px-4 py-2 font-semibold hover:opacity-90"}>{t.cta}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  function CheckIcon(){
+    return (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 h-5 w-5 text-slate-900"><path d="M9 12.75 11.25 15 15 9.75"/><path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm0 1.5a8.25 8.25 0 100 16.5 8.25 8.25 0 000-16.5Z" clipRule="evenodd"/></svg>
+    )
+  }
+
+  function Calculator(){
+    const [cameras, setCameras] = useState(4);
+    const [resolution, setResolution] = useState("1080p");
+    const [fps, setFps] = useState(15);
+    const [hoursPerDay, setHoursPerDay] = useState(24);
+    const [days, setDays] = useState(30);
+    const [pricePerTB, setPricePerTB] = useState(540);
+
+    const bitrateMapMbps = { "720p":0.8, "1080p":1.5, "4MP":3.0, "4K":8.0 };
+    const bitrate = bitrateMapMbps[resolution] ?? 1.5;
+
+    const calc = useMemo(() => {
+      const fpsFactor = fps / 15;
+      const mbps = bitrate * fpsFactor;
+      const mbPerHour = (mbps * 3600) / 8;
+      const gbPerDayPerCam = (mbPerHour * hoursPerDay) / 1024;
+      const gbTotal = gbPerDayPerCam * days * cameras;
+      const tbTotal = gbTotal / 1024;
+      const monthlyCost = Math.ceil(tbTotal) * pricePerTB;
+      const suggested = tbTotal <= 0.5 ? "Basic" : tbTotal <= 2 ? "Pro" : "Enterprise";
+      return { mbps, gbPerDayPerCam, gbTotal, tbTotal, monthlyCost, suggested };
+    }, [bitrate, fps, hoursPerDay, days, cameras, pricePerTB]);
+
+    return (
+      <section id="calculator" className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">Storage & Cost Calculator</h2>
+            <p className="mt-3 text-slate-600">Estimate storage and monthly cost for your setup. Adjust values to match your cameras.</p>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <LabeledInput label="# of Cameras" value={cameras} onChange={(v)=>setCameras(v)} min={1} max={128} />
+                <LabeledSelect label="Resolution" value={resolution} onChange={setResolution} options={["720p","1080p","4MP","4K"]} />
+                <LabeledInput label="FPS" value={fps} onChange={(v)=>setFps(v)} min={5} max={30} />
+                <LabeledInput label="Hours/Day" value={hoursPerDay} onChange={(v)=>setHoursPerDay(v)} min={1} max={24} />
+                <LabeledInput label="Days of Retention" value={days} onChange={(v)=>setDays(v)} min={1} max={365} />
+                <LabeledInput label="Price per TB (₹/mo)" value={pricePerTB} onChange={(v)=>setPricePerTB(v)} min={100} max={10000} />
+              </div>
+              <p className="mt-3 text-xs text-slate-500">* Approximation. Actual storage varies by scene, codec, motion & VBR.</p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div className="grid gap-3">
+                <Row label="Bitrate / camera" value={calc.mbps.toFixed(2) + " Mbps"} />
+                <Row label="GB per day (per camera)" value={calc.gbPerDayPerCam.toFixed(2) + " GB"} />
+                <Row label="Total storage required" value={calc.gbTotal.toFixed(1) + " GB (" + calc.tbTotal.toFixed(2) + " TB)"} />
+                <Row label="Estimated monthly cost" value={"₹" + calc.monthlyCost.toLocaleString()} highlight />
+                <Row label="Suggested plan" value={calc.suggested} />
+              </div>
+              <div className="mt-6 flex gap-3">
+                <a href="#plans" className="rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white">See Plans</a>
+                <a href="#quote" className="rounded-xl border border-slate-300 px-4 py-2 font-semibold">Request Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  function LabeledInput({ label, value, onChange, min, max }){
+    return (
+      <label className="grid gap-1 text-sm">
+        <span className="text-slate-600">{label}</span>
+        <input type="number" value={value} onChange={(e)=>onChange(Number(e.target.value))} min={min} max={max} className="rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-slate-400"/>
+      </label>
+    )
+  }
+
+  function LabeledSelect({ label, value, onChange, options }){
+    return (
+      <label className="grid gap-1 text-sm">
+        <span className="text-slate-600">{label}</span>
+        <select value={value} onChange={(e)=>onChange(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-slate-400">
+          {options.map((o)=> <option key={o} value={o}>{o}</option>)}
+        </select>
+      </label>
+    )
+  }
+
+  function Row({ label, value, highlight=false }){
+    return (
+      <div className={"flex items-center justify-between rounded-xl " + (highlight? "bg-slate-50":"bg-white") + " p-3 ring-1 ring-slate-200"}>
+        <span className="text-sm text-slate-600">{label}</span>
+        <span className="font-semibold">{value}</span>
+      </div>
+    )
+  }
+
+  function Testimonials(){
+    const items = [
+      { name: "Retail Store, Chennai", text: "CamCast helped us move to DVR‑less cloud with zero downtime. Super smooth!" },
+      { name: "Apartment Association", text: "Budget‑friendly plans and reliable access for our security team." },
+      { name: "Warehouse Ops", text: "Fast retrieval of footage when we needed it most. Great support." },
+    ];
+    return (
+      <section className="bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">Trusted by Businesses</h2>
+            <p className="mt-3 text-slate-600">Real feedback from teams using CamCast every day.</p>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {items.map((t) => (
+              <figure key={t.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2 text-amber-500" aria-label="5 star rating">
+                  {Array.from({length:5}).map((_,i)=>(<svg key={i} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M12 17.25 6.94 20l.96-5.59L4 10.5l5.62-.82L12 4.5l2.38 5.18 5.62.82-3.9 3.91.96 5.59z"/></svg>))}
+                </div>
+                <blockquote className="mt-3 text-slate-700">{t.text}</blockquote>
+                <figcaption className="mt-4 text-sm font-medium text-slate-900">{t.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  function Footer(){
+    return (
+      <footer id="contact" className="bg-slate-950 text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-3">
+              <img src="data:image/jpeg;base64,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" alt="CamCast Logo" className="h-14 w-auto rounded-xl bg-white" />
+              <div>
+                <div className="text-lg font-semibold text-white">CamCast</div>
+                <div className="text-xs text-slate-400">Cloud CCTV & Security</div>
+              </div>
+            </div>
+            <p className="mt-4 max-w-sm text-sm">Old No. 6/1, New No. 11/1, Dayalammal Street, Padmanabha Nagar, Choolaimedu, Chennai 600094</p>
+            <p className="mt-2 text-sm">📞 7200751205</p>
+            <p className="text-sm">✉️ camcastindia@gmail.com</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Quick Links</h4>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><a className="hover:underline" href="#services">Services</a></li>
+              <li><a className="hover:underline" href="#plans">Plans</a></li>
+              <li><a className="hover:underline" href="#calculator">Calculator</a></li>
+              
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Support</h4>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>FAQ</li>
+              <li>Documentation</li>
+              <li>Ticket Portal</li>
+              <li>Service Status</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Newsletter</h4>
+            <p className="mt-3 text-sm text-slate-400">Get updates on new features & offers.</p>
+            <div className="mt-3 flex gap-2">
+              <input type="email" placeholder="you@email.com" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500"/>
+              <button className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950">Subscribe</button>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-slate-800">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 text-xs text-slate-400">
+            <p>© {new Date().getFullYear()} CamCast. All rights reserved.</p>
+            <div className="flex gap-4">
+              <a href="#" className="hover:text-white">Terms</a>
+              <a href="#" className="hover:text-white">Privacy</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    )
+  }
+
+  function WhatsAppButton(){
+    return (
+      <a
+        href="https://wa.me/917200751205"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 font-semibold text-white shadow-lg hover:shadow-xl"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M12 2.25A9.75 9.75 0 0 0 2.25 12c0 1.8.48 3.49 1.32 4.95L2.25 21.75 7.2 20.4A9.75 9.75 0 1 0 12 2.25Zm0 1.5a8.25 8.25 0 1 1 0 16.5 8.2 8.2 0 0 1-4.2-1.17l-.3-.18-2.7.75.75-2.63-.19-.31A8.2 8.2 0 0 1 3.75 12 8.25 8.25 0 0 1 12 3.75Zm0 2.25c-3.3 0-6 2.7-6 6 0 1.08.3 2.1.84 2.97.12.2.18.45.12.69l-.45 1.68 1.71-.45c.24-.06.48 0 .69.12.87.57 1.89.87 2.97.87 3.3 0 6-2.7 6-6s-2.7-6-6-6Z"/></svg>
+        WhatsApp
+      </a>
+    )
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<CamCastHomepage />);
+  </script>
+</body>
+</html>
